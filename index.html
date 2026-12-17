@@ -1,0 +1,11 @@
+---
+layout: null
+---
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WikiWhyHow</title>
+<style>body{margin:6vw auto;width:min(88%,720px);background:#faf7ef;color:#172c27;font:20px/1.65 Georgia,serif}h1{font-size:clamp(42px,10vw,88px);letter-spacing:-.065em;margin:0}em,a,summary{color:#99421f}header,details{border-bottom:1px solid #bdbcb1;padding:1.4rem 0}summary{font:bold 1.3rem/1.5 system-ui;cursor:pointer}small{font:600 .78rem system-ui;letter-spacing:.16em}article{overflow-wrap:anywhere}details[open] summary{margin-bottom:2em}</style>
+<header><small>FIRST PRINCIPLES &nbsp; / &nbsp; DAILY ARCHIVE</small><h1>Wiki<em>Why</em>How</h1></header>
+{% assign editions = site.pages | where: 'edition', true | sort: 'number' | reverse %}
+{% for entry in editions %}
+<details id="edition-{{ entry.number }}"><summary>#{{ entry.number }} · {{ entry.title | escape }}</summary><article>{{ entry.content | markdownify }}</article><a href="#edition-{{ entry.number }}">Edition link</a></details>
+{% else %}<p>Original editions will appear here.</p>{% endfor %}
+<script>function show(){const el=document.getElementById(location.hash.slice(1));if(el){el.open=true;el.scrollIntoView()}}onhashchange=show;show()</script></html>
